@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl-PL">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Kalkulator Oszczędności TV i VOD w Polsce 2026 (PLN zł) — Kablówka vs Streaming 4K</title>
+  <meta name="description" content="Darmowy interaktywny kalkulator kosztów telewizji i platform VOD w Polsce (2026). Porównaj miesięczne i roczne rachunki za Canal+, Polsat Box, Netflix i kablówkę z IPTV 4K."/>
+  <meta name="robots" content="index,follow"/>
+  <link rel="canonical" href="https://abdel90at.github.io/polska-tv-savings-calculator/"/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Kalkulator Oszczędności TV i VOD w Polsce (2026)",
+    "url": "https://abdel90at.github.io/polska-tv-savings-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "pl-PL",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" }
+  }
+  </script>
+  <style>
+    :root { --bg:#171925; --panel:#21232E; --card:#252E46; --orange:#FE8500; --blue:#105BFF; --green:#4ADE80; --text:#FFFFFF; --muted:#C8D4E8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:radial-gradient(circle at 80% 10%,rgba(16,91,255,.22),transparent 55%),var(--bg); color:var(--muted); line-height:1.65; }
+    .wrap { max-width:1080px; margin:0 auto; padding:44px 20px 70px; }
+    .badge { display:inline-block; padding:6px 13px; border-radius:999px; background:rgba(254,133,0,.18); border:1px solid rgba(254,133,0,.5); color:#FFB868; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { color:var(--text); font-size:clamp(28px,4.2vw,46px); line-height:1.1; margin:14px 0 12px; letter-spacing:-.03em; }
+    h1 span { color:var(--orange); }
+    .lead { max-width:760px; font-size:16px; margin:0 0 30px; }
+    .grid { display:grid; grid-template-columns:1.15fr .85fr; gap:22px; align-items:stretch; }
+    .box { background:linear-gradient(145deg,#232A3E,#181D2C); border:1px solid rgba(110,155,255,.25); border-radius:24px; padding:26px; box-shadow:0 18px 44px rgba(0,0,0,.28); }
+    .res { background:linear-gradient(145deg,#273E66,#171925); border:2px solid var(--orange); display:flex; flex-direction:column; justify-content:space-between; }
+    .item { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 15px; margin-bottom:10px; border-radius:15px; background:rgba(16,91,255,.1); border:1px solid rgba(110,155,255,.22); cursor:pointer; }
+    .item:hover { border-color:var(--orange); }
+    .item-l { display:flex; align-items:center; gap:12px; }
+    .item input { width:19px; height:19px; accent-color:var(--orange); cursor:pointer; }
+    .item strong { display:block; color:var(--text); font-size:14px; }
+    .item small { display:block; color:#AFC0DB; font-size:11.5px; }
+    .price { color:#FFB048; font-weight:800; white-space:nowrap; font-size:14px; }
+    .tiers { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    .tbtn { flex:1 1 130px; padding:10px 12px; border-radius:999px; border:1px solid rgba(110,155,255,.32); background:rgba(16,91,255,.12); color:#fff; font-weight:800; font-size:12px; cursor:pointer; }
+    .tbtn.active { background:var(--orange); color:#171925; border-color:var(--orange); }
+    .kpis { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+    .kpi { padding:14px; border-radius:16px; background:rgba(15,20,34,.6); border:1px solid rgba(110,155,255,.2); }
+    .kpi span { display:block; font-size:11px; text-transform:uppercase; color:#AFC0DB; font-weight:700; }
+    .kpi strong { display:block; margin-top:4px; font-size:24px; color:#fff; font-weight:900; }
+    .save { padding:18px; border-radius:18px; background:rgba(37,211,102,.13); border:1px solid rgba(74,222,128,.4); margin:14px 0 20px; }
+    .save span { display:block; font-size:11px; text-transform:uppercase; font-weight:800; color:#86EFAC; }
+    .save strong { display:block; font-size:36px; color:var(--green); font-weight:950; line-height:1.1; margin:6px 0; }
+    .cta { display:block; width:100%; text-align:center; padding:15px 20px; border-radius:999px; background:var(--orange); color:#171925; font-weight:900; font-size:15px; text-decoration:none; }
+    .cta:hover { background:#FFA132; }
+    .notes { margin-top:34px; background:var(--panel); border:1px solid rgba(110,155,255,.2); border-radius:20px; padding:24px; }
+    .notes h2 { color:#fff; margin-top:0; font-size:22px; }
+    .notes a { color:#FFB868; font-weight:700; }
+    table { width:100%; border-collapse:collapse; margin-top:14px; font-size:13.5px; }
+    th, td { text-align:left; padding:11px 12px; border-bottom:1px solid rgba(110,155,255,.18); }
+    th { color:#fff; background:rgba(16,91,255,.16); }
+    @media(max-width:820px){ .grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">Narzędzie Open-Source · Rynek TV &amp; VOD Polska 2026</span>
+    <h1>Kalkulator Oszczędności TV w Polsce: <span>Kablówka &amp; Satelita vs Streaming 4K (PLN)</span></h1>
+    <p class="lead">Sprawdź, ile rocznie i w perspektywie 3 lat kosztuje łączenie tradycyjnych pakietów satelitarnych/kablowych z kilkoma serwisami VOD w Polsce w porównaniu ze zintegrowaną telewizją internetową 4K HEVC.</p>
+
+    <section class="grid" id="calc">
+      <div class="box">
+        <h2 style="color:#fff;margin:0 0 12px;font-size:20px">1. Zaznacz opłacane co miesiąc subskrypcje</h2>
+        <label class="item"><span class="item-l"><input type="checkbox" checked data-cost="69"/><span><strong>Canal+ Super Sport (Ekstraklasa + Liga Mistrzów)</strong><small>Pakiet satelitarny lub online z UEFA Champions League</small></span></span><span class="price">69 zł/mies.</span></label>
+        <label class="item"><span class="item-l"><input type="checkbox" checked data-cost="65"/><span><strong>Polsat Box Sport + Eleven Sports 4K</strong><small>PlusLiga, La Liga, Serie A, Formuła 1, żużel PGE Ekstraliga</small></span></span><span class="price">65 zł/mies.</span></label>
+        <label class="item"><span class="item-l"><input type="checkbox" checked data-cost="67"/><span><strong>Netflix — Plan Premium 4K UHD</strong><small>Filmy i seriale Ultra HD HDR</small></span></span><span class="price">67 zł/mies.</span></label>
+        <label class="item"><span class="item-l"><input type="checkbox" checked data-cost="59"/><span><strong>Max (HBO) + Disney+ lub SkyShowtime</strong><small>Dodatkowe platformy filmowo-serialowe</small></span></span><span class="price">59 zł/mies.</span></label>
+        <label class="item"><span class="item-l"><input type="checkbox" data-cost="75"/><span><strong>Abonament kablowy (Play/UPC, Vectra, Orange TV)</strong><small>Podstawowy pakiet TV z opłatą za dzierżawę dekodera</small></span></span><span class="price">75 zł/mies.</span></label>
+
+        <h3 style="color:#fff;margin:18px 0 8px;font-size:15px">2. Wybierz roczny wariant referencyjny IPTV 4K:</h3>
+        <div class="tiers">
+          <button type="button" class="tbtn" data-yr="257.99">Standard FHD · 257,99 zł/rok</button>
+          <button type="button" class="tbtn active" data-yr="299.99">4K Ultra · 299,99 zł/rok</button>
+          <button type="button" class="tbtn" data-yr="343.99">8K VIP + PPV · 343,99 zł/rok</button>
+        </div>
+      </div>
+
+      <div class="box res">
+        <div>
+          <span class="badge">Podsumowanie w złotówkach</span>
+          <div class="kpis">
+            <div class="kpi"><span>Obecnie miesięcznie</span><strong id="mo">260 zł</strong></div>
+            <div class="kpi"><span>Obecnie rocznie</span><strong id="yr">3 120 zł</strong></div>
+          </div>
+          <div class="kpi"><span>Roczny koszt IPTV Polska 4K</span><strong id="iptv" style="color:#FFB048">299,99 zł / rok</strong></div>
+          <div class="save">
+            <span>Zostaje w Twoim budżecie</span>
+            <strong id="s1">2 820 zł / rok</strong>
+            <div id="s3" style="color:#E2F8EA;font-size:13px;font-weight:700">Oszczędność w 3 lata: 8 460 zł</div>
+          </div>
+        </div>
+        <div>
+          <a class="cta" href="https://iptv-polska-4k.com/darmowy-test-iptv/">Przetestuj IPTV Polska 4K za darmo przez 24h →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes">
+      <h2>Metodologia porównania kosztów telewizji w Polsce (2026)</h2>
+      <p>Rozdrobnienie praw sportowych i filmowych na polskim rynku sprawia, że gospodarstwo domowe chcące oglądać jednocześnie polskie kanały ogólne, Ligę Mistrzów, Ekstraklasę, żużel oraz premiery VOD wydaje średnio od <strong>240 do 335 zł miesięcznie</strong> przy 24-miesięcznych umowach lojalnościowych.</p>
+      <table>
+        <thead><tr><th>Rozwiązanie</th><th>Koszt roczny (12 mies.)</th><th>Średnio miesięcznie</th><th>Umowa i sprzęt</th></tr></thead>
+        <tbody>
+          <tr><td>Kablówka/Satelita + Pakiety Sport + 2 serwisy VOD</td><td>3 120 – 4 020 zł</td><td>260 – 335 zł/mies.</td><td>Umowa 24 mies. + płatny dekoder</td></tr>
+          <tr><td><a href="https://iptv-polska-4k.com/abonament-iptv/">Pakiet IPTV Polska Standard (FHD)</a></td><td>257,99 zł</td><td>21,50 zł/mies.</td><td>Bez umowy · aplikacja na Smart TV</td></tr>
+          <tr><td><a href="https://iptv-polska-4k.com/">IPTV Polska 4K Ultra (60 fps + VOD)</a></td><td>299,99 zł</td><td>25,00 zł/mies.</td><td>Bez umowy · Catch-Up 7 dni + EPG</td></tr>
+          <tr><td><a href="https://iptv-polska-4k.com/katalog/kanaly-sportowe/">Pakiet Premium 8K VIP (Sport + PPV)</a></td><td>343,99 zł</td><td>28,67 zł/mies.</td><td>Bez umowy · Replay 14 dni + Dolby Vision</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px;font-size:13.5px">Źródła i dokumentacja techniczna: <a href="https://iptv-polska-4k.com/poradnik-iptv/iptv-a-telewizja-kablowa/">Porównanie IPTV a telewizja kablowa w Polsce</a> · <a href="https://iptv-polska-4k.com/aplikacje/tivimate/">Konfiguracja TiviMate i Smart TV</a> · <a href="https://iptv-polska-4k.com/poradnik-iptv/buforowanie/">Wymagania światłowodu i DNS pod 4K HEVC</a>.</p>
+    </section>
+  </main>
+  <script>
+    const boxes=[...document.querySelectorAll('input[data-cost]')];
+    const btns=[...document.querySelectorAll('.tbtn')];
+    let annual=299.99;
+    const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' zł';
+    function calc(){
+      const m=boxes.reduce((s,b)=>s+(b.checked?Number(b.dataset.cost):0),0);
+      const y=m*12, s1=Math.max(0,y-annual), s3=s1*3;
+      document.getElementById('mo').textContent=fmt(m);
+      document.getElementById('yr').textContent=fmt(y);
+      document.getElementById('iptv').textContent=annual.toFixed(2).replace('.',',')+' zł / rok';
+      document.getElementById('s1').textContent=fmt(s1)+' / rok';
+      document.getElementById('s3').textContent='Oszczędność w 3 lata: '+fmt(s3);
+    }
+    boxes.forEach(b=>b.addEventListener('change',calc));
+    btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.classList.toggle('active',x===b));annual=Number(b.dataset.yr);calc();}));
+    calc();
+  </script>
+</body>
+</html>
